@@ -21,6 +21,5 @@ Plain HTML, CSS and a little JavaScript, hosted on GitHub Pages. No build step.
 - **Add a project:** copy one of the cards under `<!-- PROJECTS -->`.
 - **Change colors:** edit `--accent` and the related variables at the top of `css/style.css`.
   The dark-mode colors are in the `prefers-color-scheme: dark` block right below.
-- **Add a photo:** put the image in an `images/` folder, then replace
-  `<div class="avatar" aria-hidden="true">RH</div>` with
-  `<img class="avatar" src="images/riley.jpg" alt="Riley Hinkson">`.
+- **Change the profile photo:** replace `images/riley.jpg` with a new square image
+  that has the same file name.
