@@ -405,3 +405,63 @@ table.fleet td { color: var(--text-muted); }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 .no-js .reveal { opacity: 1; transform: none; }
+
+/* ---------- Sub-headings inside sections ---------- */
+
+.sub-head {
+  font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted);
+  margin: 2.25rem 0 0.9rem;
+}
+
+/* ---------- Resume page ---------- */
+
+.resume-head { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+.resume-head img.avatar { margin: 0; flex: none; }
+.resume-head h1 { font-size: clamp(2rem, 5vw, 2.75rem); margin-bottom: 0.25rem; }
+.resume-head .title { font-weight: 600; margin: 0 0 0.4rem; }
+.resume-meta { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; color: var(--text-muted); font-size: 0.93rem; margin: 0; padding: 0; list-style: none; }
+
+.resume { display: grid; grid-template-columns: 1fr 300px; gap: 3rem; padding-top: 3rem; padding-bottom: 4.5rem; align-items: start; }
+.resume h2 {
+  font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin: 2.5rem 0 1.25rem;
+}
+.resume h2:first-child { margin-top: 0; }
+.resume p, .resume li { color: var(--text-muted); font-size: 0.97rem; }
+
+.job { margin-bottom: 1.75rem; }
+.job-head { display: flex; justify-content: space-between; gap: 0.25rem 1rem; flex-wrap: wrap; align-items: baseline; }
+.job-head h3 { margin: 0; font-size: 1.08rem; }
+.job-head .when { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
+.job .org { color: var(--text); font-size: 0.95rem; font-weight: 500; margin: 0.1rem 0 0.5rem; }
+.job ul { margin: 0; padding-left: 1.15rem; }
+.job li { margin-bottom: 0.35rem; }
+
+.mini-jobs { list-style: none; margin: 0; padding: 0; }
+.mini-jobs li { display: flex; justify-content: space-between; gap: 0.25rem 1rem; flex-wrap: wrap; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.mini-jobs li:last-child { border-bottom: none; }
+.mini-jobs b { color: var(--text); font-weight: 600; }
+.mini-jobs .when { font-family: var(--font-mono); font-size: 0.78rem; white-space: nowrap; }
+
+.resume-side .card { margin-bottom: 1.25rem; }
+.resume-side h2 { border: none; padding: 0; margin: 0 0 0.75rem; }
+.plain-list { list-style: none; margin: 0; padding: 0; }
+.plain-list li { padding: 0.45rem 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+.plain-list li:last-child { border-bottom: none; }
+.plain-list b { color: var(--text); font-weight: 600; display: block; }
+
+@media (max-width: 900px) { .resume { grid-template-columns: 1fr; gap: 2rem; } }
+
+/* Printing the resume page gives a clean paper/PDF copy */
+@media print {
+  :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --text-muted: #333; --border: #ccc; --accent: #1858c4; }
+  .site-header, .site-footer, .no-print, .skip-link { display: none !important; }
+  body { font-size: 11pt; }
+  .page-hero { padding: 0 0 1rem; }
+  .resume { display: block; padding: 0; }
+  .card { border: none; padding: 0; box-shadow: none; }
+  .job, .card { break-inside: avoid; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  a { color: inherit; }
+}
