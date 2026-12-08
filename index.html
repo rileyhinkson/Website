@@ -1,895 +1,451 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Riley Hinkson — IT Technician</title>
-
-  <meta name="description" content="CompTIA A+ certified IT technician with hands-on homelab experience in networking, Linux systems, and infrastructure. Pursuing Network+, Security+, CCNA, and Linux+." />
-  
-  <!-- Open Graph for social sharing -->
-  <meta property="og:title" content="Riley Hinkson — IT Technician" />
-  <meta property="og:description" content="From wildland firefighter to IT technician. Building infrastructure skills one rack at a time." />
-  <meta property="og:type" content="website" />
-
-  <style>
-    :root {
-      --bg: #0f1115;
-      --fg: #e6e6e6;
-      --muted: #a0a4ad;
-      --accent: #4da3ff;
-      --accent-hover: #6bb5ff;
-      --card: #161922;
-      --border: #2a2f3a;
-      --success: #50c878;
-      --warning: #ffa500;
-      --max-width: 900px;
-      --radius: 8px;
-      --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      line-height: 1.6;
-      scroll-behavior: smooth;
-    }
-
-    header {
-      border-bottom: 1px solid var(--border);
-      background: var(--card);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: var(--shadow);
-    }
-
-    nav {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .logo {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: var(--fg);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.2s ease;
-      position: relative;
-    }
-
-    nav a:hover {
-      color: var(--accent);
-    }
-
-    nav a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent);
-      transition: width 0.3s ease;
-    }
-
-    nav a:hover::after {
-      width: 100%;
-    }
-
-    main {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 2rem 1.5rem;
-    }
-
-    section {
-      margin-bottom: 4rem;
-    }
-
-    h1, h2, h3 {
-      line-height: 1.3;
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-      background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    h2 {
-      font-size: 1.75rem;
-      margin-bottom: 1rem;
-      color: var(--accent);
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 0.5rem;
-    }
-
-    h3 {
-      font-size: 1.25rem;
-      margin-bottom: 0.5rem;
-      color: var(--fg);
-    }
-
-    p {
-      color: var(--muted);
-      max-width: 70ch;
-      margin-bottom: 1rem;
-    }
-
-    .hero {
-      padding: 3rem 0;
-    }
-
-    .hero h1 {
-      font-size: 3rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .hero .subtitle {
-      font-size: 1.25rem;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
-
-    .hero .description {
-      font-size: 1.1rem;
-      max-width: 65ch;
-      margin-bottom: 1.5rem;
-    }
-
-    .cta-buttons {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-top: 1.5rem;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.75rem 1.5rem;
-      border-radius: var(--radius);
-      text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      border: 2px solid transparent;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: var(--bg);
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 12px rgba(77, 163, 255, 0.3);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .btn-secondary:hover {
-      background: var(--accent);
-      color: var(--bg);
-      transform: translateY(-2px);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-      transition: all 0.3s ease;
-    }
-
-    .card:hover {
-      border-color: var(--accent);
-      box-shadow: var(--shadow);
-      transform: translateY(-4px);
-    }
-
-    .card h3 {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 0.25rem 0.75rem;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-right: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .badge-success {
-      background: rgba(80, 200, 120, 0.2);
-      color: var(--success);
-      border: 1px solid var(--success);
-    }
-
-    .badge-warning {
-      background: rgba(255, 165, 0, 0.2);
-      color: var(--warning);
-      border: 1px solid var(--warning);
-    }
-
-    .badge-info {
-      background: rgba(77, 163, 255, 0.2);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    .skill-category {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-    }
-
-    .skill-category h4 {
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-      font-size: 1.1rem;
-    }
-
-    .skill-category ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    .skill-category li {
-      padding: 0.4rem 0;
-      color: var(--muted);
-      position: relative;
-      padding-left: 1.5rem;
-    }
-
-    .skill-category li::before {
-      content: '▹';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-weight: bold;
-    }
-
-    .timeline {
-      position: relative;
-      padding-left: 2rem;
-      margin-top: 2rem;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: var(--border);
-    }
-
-    .timeline-item {
-      position: relative;
-      margin-bottom: 2rem;
-      padding-left: 2rem;
-    }
-
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: -2.5rem;
-      top: 0.5rem;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 3px solid var(--bg);
-    }
-
-    .timeline-item.active::before {
-      background: var(--success);
-      box-shadow: 0 0 0 4px rgba(80, 200, 120, 0.3);
-    }
-
-    .timeline-item.in-progress::before {
-      background: var(--warning);
-      box-shadow: 0 0 0 4px rgba(255, 165, 0, 0.3);
-    }
-
-    .timeline-date {
-      font-size: 0.9rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 0.25rem;
-    }
-
-    ul {
-      padding-left: 1.5rem;
-      margin: 0.5rem 0;
-    }
-
-    ul li {
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-    }
-
-    .tech-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1rem;
-    }
-
-    .tech-tag {
-      background: rgba(77, 163, 255, 0.1);
-      color: var(--accent);
-      padding: 0.4rem 0.8rem;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      border: 1px solid rgba(77, 163, 255, 0.3);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-      margin: 2rem 0;
-    }
-
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      text-align: center;
-    }
-
-    .stat-number {
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 0.25rem;
-    }
-
-    .stat-label {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 1.5rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      background: var(--card);
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      color: var(--accent);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--accent-hover);
-    }
-
-    .accent {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .hero h1 {
-        font-size: 2rem;
-      }
-
-      h1 {
-        font-size: 2rem;
-      }
-
-      h2 {
-        font-size: 1.5rem;
-      }
-
-      .stats {
-        grid-template-columns: 1fr;
-      }
-
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .cta-buttons {
-        flex-direction: column;
-      }
-
-      .btn {
-        width: 100%;
-        text-align: center;
-      }
-    }
-
-    /* Scroll progress bar */
-    #scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      background: var(--accent);
-      width: 0%;
-      z-index: 1000;
-      transition: width 0.1s ease;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riley Hinkson — IT Field Service Technician</title>
+  <meta name="description" content="Riley Hinkson is a CompTIA A+ certified IT field service technician in Pittsburgh, PA, specializing in hardware repair, Linux, virtualization, and network infrastructure.">
+  <meta name="author" content="Riley Hinkson">
+
+  <!-- Link previews (LinkedIn, email, Slack) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Riley Hinkson — IT Field Service Technician">
+  <meta property="og:description" content="Hardware specialist in Pittsburgh, PA. Field service by day, a rack-mounted homelab by night.">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<div id="scroll-progress"></div>
-
-<header>
-  <nav>
-    <a href="#" class="logo">Riley Hinkson</a>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#contact">Contact</a>
-    </div>
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="brand" href="#top" aria-label="Riley Hinkson, home">
+      <span class="brand-mark">RH</span>
+      <span>Riley Hinkson</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </nav>
 </header>
 
-<main>
+<main id="main">
 
-  <!-- HERO -->
-  <section class="hero">
-    <h1>Riley Hinkson</h1>
-    <p class="subtitle">Computer & IT Technician</p>
-    <p class="description">
-      From wildland firefighter to IT technician.
-      Building skills one rack at a time.
-      <br><br>
-      CompTIA A+ certified and actively pursuing more. I solve problems,
-      support users, and learn something new every day.
-    </p>
-    
-    <div class="stats">
-      <div class="stat-card">
-        <div class="stat-number">20+</div>
-        <div class="stat-label">Lab Devices</div>
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">IT Field Service Technician · Pittsburgh, PA</p>
+        <h1>Riley Hinkson</h1>
+        <p class="hero-role">Hardware specialist. Linux &amp; infrastructure builder.</p>
+        <p class="lead">
+          I keep business-critical machines running on client sites across the
+          Pittsburgh region, and I run a self-built, VLAN-segmented homelab to keep
+          sharpening my skills in servers, storage, and networking.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View my work</a>
+          <a class="btn btn-ghost" href="mailto:rileyhinkson@gmail.com">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email me
+          </a>
+        </div>
       </div>
-      <div class="stat-card">
-        <div class="stat-number">1</div>
-        <div class="stat-label">Year in IT</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">5</div>
-        <div class="stat-label">Certs Planned</div>
-      </div>
-    </div>
 
-    <div class="cta-buttons">
-      <a href="#projects" class="btn btn-primary">View Projects</a>
-      <a href="mailto:rileyhinkson@gmail.com" class="btn btn-secondary">Get in Touch</a>
+      <aside class="hero-card" aria-label="Quick facts">
+        <div class="avatar" aria-hidden="true">RH</div>
+        <ul class="fact-list">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            <span><strong>Getronics</strong> · Dell field service</span>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.4 7 22l5-3 5 3-1.2-8.6"/></svg>
+            <span><strong>CompTIA A+</strong> certified</span>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Pittsburgh, PA · on-site or remote</span>
+          </li>
+          <li>
+            <span><span class="status-dot" aria-hidden="true"></span><strong>Open</strong> to infrastructure &amp; data center roles</span>
+          </li>
+        </ul>
+      </aside>
     </div>
   </section>
 
-  <!-- ABOUT -->
+  <!-- ================= ABOUT ================= -->
   <section id="about">
-    <h2>About Me</h2>
-    <div class="card">
-      <p>
-        I'm a 25-year-old IT technician based in Pittsburgh, PA,
-        building hands-on experience with networking, Linux systems,
-        and datacenter technologies through a 20-device home laboratory.
-      </p>
-      <p>
-        After 2 years of forestry restoration operations and 2 years of wildland firefighting (2020-2024),
-        I transitioned to IT in early 2025. In just 12 months, I've:
-      </p>
-      <ul>
-        <li>Earned CompTIA A+ certification</li>
-        <li>Built a 20-device home laboratory</li>
-        <li>Freelancing PC repair and IT support</li>
-        <li>Configured multi-VLAN network in home lab</li>
-        <li>Currently studying for Network+, Security+, CCNA, and Linux+</li>
-      </ul>
-      <p>
-        <strong>My goal:</strong> Grow into infrastructure engineering by
-        starting from the ground up and earning every step along the way.
-      </p>
+    <div class="container about-grid">
+      <div class="reveal">
+        <p class="eyebrow">About</p>
+        <h2>From the fire line to the server rack</h2>
+        <p>
+          Before IT, I spent years in the field. I served two years in the California
+          Conservation Corps, worked on a controlled-burn crew, and fought wildland fires
+          on state and federal contracts. That work taught me to stay calm under pressure,
+          follow procedure, and get the job done in tough conditions.
+        </p>
+        <p>
+          I moved to Pittsburgh, built my first PC, and found what I wanted to do. I earned
+          my <strong>CompTIA A+</strong>, started doing freelance repair, and built a homelab
+          out of enterprise-surplus hardware. Today I'm an <strong>IT Field Service
+          Technician with Getronics</strong> on a Dell contract. I'm the technician for
+          on-site hardware repair across the Pittsburgh area.
+        </p>
+        <p>
+          My next steps are in <strong>servers, Linux, and data center infrastructure</strong>,
+          building on the hardware work I do every day.
+        </p>
+
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h4>Hardware</h4>
+            <ul class="tags">
+              <li class="tag">Dell laptops &amp; desktops</li>
+              <li class="tag">Diagnostics</li>
+              <li class="tag">Component replacement</li>
+              <li class="tag">Server builds</li>
+              <li class="tag">Racking &amp; cabling</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h4>Systems</h4>
+            <ul class="tags">
+              <li class="tag">Linux (Fedora, Debian)</li>
+              <li class="tag">Windows 10/11</li>
+              <li class="tag">Proxmox VE</li>
+              <li class="tag">TrueNAS / ZFS</li>
+              <li class="tag">LXC &amp; VMs</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h4>Networking</h4>
+            <ul class="tags">
+              <li class="tag">OPNsense</li>
+              <li class="tag">Cisco IOS</li>
+              <li class="tag">VLANs</li>
+              <li class="tag">Tailscale</li>
+              <li class="tag">DNS filtering</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p class="eyebrow">Experience</p>
+        <ol class="timeline">
+          <li class="current">
+            <span class="when">Jul 2026 — Present</span>
+            <h3>IT Field Service Technician</h3>
+            <div class="org">Getronics · Dell contract · Pittsburgh, PA</div>
+            <p>On-site hardware diagnosis and repair for business clients across the
+              Pittsburgh region. I'm the area's dedicated technician and own every call
+              from dispatch to close-out.</p>
+          </li>
+          <li>
+            <span class="when">2025 — Present</span>
+            <h3>Freelance PC Repair &amp; IT Support</h3>
+            <div class="org">Independent</div>
+            <p>Builds, upgrades, OS installs, data migration, and troubleshooting for
+              individual clients, explained in plain language.</p>
+          </li>
+          <li>
+            <span class="when">Jun 2025</span>
+            <h3>CompTIA A+ Certified</h3>
+            <div class="org">Core 1 &amp; Core 2</div>
+            <p>Completed the transition into IT.</p>
+          </li>
+          <li>
+            <span class="when">2020 — 2024</span>
+            <h3>Wildland Fire &amp; Conservation</h3>
+            <div class="org">California Conservation Corps · fire crews · tree service</div>
+            <p>Forestry restoration, controlled burns, and wildland firefighting on state
+              and federal contracts. Supported the Oakland stadium COVID-19 vaccination
+              clinic with logistics and supplies, which earned an acknowledgement from
+              the California Governor's office.</p>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section id="services">
-    <h2>What I Do</h2>
-
-    <div class="card">
-      <h3>Computer Repair & Client Support</h3>
-      <ul>
-        <li>Hardware diagnostics, upgrades, and component replacement</li>
-        <li>OS installation and configuration (Windows, Linux, dual-boot)</li>
-        <li>Data recovery and system migration</li>
-        <li>Performance optimization and troubleshooting</li>
-        <li>Clear communication with non-technical clients</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h3>Network Infrastructure (Home Lab)</h3>
-      <ul>
-        <li>Router & firewall setup (OPNsense/pfSense)</li>
-        <li>Basic VLAN configuration & network segmentation</li>
-        <li>Cisco switch configuration (IOS, trunking)</li>
-        <li>VPN setup (Tailscale, OpenVPN)</li>
-        <li>Basic network troubleshooting</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h3>Server & Virtualization (Home Lab)</h3>
-      <ul>
-        <li>Linux server setup (Debian, Ubuntu, TrueNAS)</li>
-        <li>Virtualization basics (Proxmox VE)</li>
-        <li>Storage configuration (RAID, ZFS, NAS)</li>
-        <li>Remote management (SSH)</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
+  <!-- ================= PROJECTS ================= -->
   <section id="projects">
-    <h2>Technical Projects</h2>
-
-    <div class="card">
-      <h3>Project IronGate — Home Laboratory</h3>
-      <p>
-        A home laboratory built to develop datacenter and networking skills,
-        using enterprise-surplus hardware and multi-VLAN network architecture.
-      </p>
-      
-      <h4 style="color: var(--accent); margin-top: 1.5rem;">Infrastructure Components:</h4>
-      <ul>
-        <li><strong>Dell PowerEdge R710</strong> — Rack-mount server (VM hosting)</li>
-        <li><strong>Cisco Catalyst 2960X</strong> — 48-port managed switch (VLAN config, trunking)</li>
-        <li><strong>Lenovo ThinkStation P700</strong> — Dual-Xeon workstation (high-performance compute)</li>
-        <li><strong>OPNsense Router</strong> — Firewall/gateway (pfSense-based, VPN)</li>
-        <li><strong>TrueNAS Storage</strong> — 6x 1TB RAIDZ2 array (ZFS, network shares)</li>
-        <li><strong>2x Dell Wyse 5070</strong> — Thin clients (network monitoring sensors)</li>
-        <li><strong>Minisforum Ryzen 9</strong> — Mini PC (64GB DDR5, planned Proxmox cluster)</li>
-      </ul>
-
-      <h4 style="color: var(--accent); margin-top: 1.5rem;">Network Architecture:</h4>
-      <ul>
-        <li>Multi-VLAN segmentation (Management, Production, Storage, IoT, DMZ)</li>
-        <li>Inter-VLAN routing with firewall policy enforcement</li>
-        <li>Isolated IoT network with dedicated WiFi 6 router</li>
-        <li>Tailscale mesh VPN for secure remote access</li>
-        <li>SPAN port configuration for traffic analysis</li>
-      </ul>
-
-      <h4 style="color: var(--accent); margin-top: 1.5rem;">Skills Demonstrated:</h4>
-      <div class="tech-stack">
-        <span class="tech-tag">Cisco IOS</span>
-        <span class="tech-tag">VLANs</span>
-        <span class="tech-tag">Routing</span>
-        <span class="tech-tag">Linux Admin</span>
-        <span class="tech-tag">ZFS/RAID</span>
-        <span class="tech-tag">Virtualization</span>
-        <span class="tech-tag">Basic Security</span>
-        <span class="tech-tag">SSH</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Network Monitoring & Security (Learning)</h3>
-      <p>
-        Currently learning network monitoring and analysis tools
-        in home laboratory to build security fundamentals.
-      </p>
-      <ul>
-        <li>Learning Wireshark for packet capture and traffic analysis</li>
-        <li>Learning Grafana for monitoring dashboards</li>
-        <li>Exploring log analysis and SIEM options</li>
-        <li>SPAN port mirroring configuration on Cisco switch</li>
-      </ul>
-      <div class="tech-stack">
-        <span class="tech-tag">Wireshark</span>
-        <span class="tech-tag">Grafana</span>
-        <span class="tech-tag">SPAN Ports</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>ThinkPad T480 Multi-OS Deployment</h3>
-      <p>
-        Configured multi-boot laptop for development, security testing, and 
-        daily productivity workflows.
-      </p>
-      <ul>
-        <li>Linux Mint — Primary OS for daily work and development</li>
-        <li>Windows 11 — Compliance testing and client compatibility</li>
-        <li>Dedicated storage partition for VM workloads</li>
-      </ul>
-      <div class="tech-stack">
-        <span class="tech-tag">Linux Mint</span>
-        <span class="tech-tag">Windows 11</span>
-        <span class="tech-tag">Dual-Boot</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <h2>Technical Skills</h2>
-
-    <div class="skills-grid">
-      <div class="skill-category">
-        <h4>Hardware & Infrastructure</h4>
-        <ul>
-          <li>Server platforms (Dell, Lenovo, HP)</li>
-          <li>Remote access (SSH, RDP)</li>
-          <li>RAID configuration (0/1/5/6/10, RAIDZ2)</li>
-          <li>Storage (NAS, NFS, SMB)</li>
-          <li>Cable management & racking</li>
-        </ul>
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Projects</p>
+        <h2>What I build</h2>
+        <p>Hands-on infrastructure work I design, break, fix, and document on my own time.</p>
       </div>
 
-      <div class="skill-category">
-        <h4>Networking</h4>
-        <ul>
-          <li>Cisco IOS configuration</li>
-          <li>VLAN integration</li>
-          <li>Routing (static, inter-VLAN)</li>
-          <li>Switching (L2/L3)</li>
-          <li>Firewall management (OPNsense & Consumer Routers)</li>
-          <li>VPN (Tailscale, OpenVPN)</li>
-        </ul>
-      </div>
+      <article class="card feature reveal">
+        <div class="feature-body">
+          <div class="card-head">
+            <h3>Project IronGate</h3>
+            <span class="badge badge-ok">Running</span>
+          </div>
+          <p>
+            A rack-mounted homelab I run like a small production environment. It has an
+            OPNsense firewall, a Cisco managed switch with segmented VLANs, ZFS storage
+            on TrueNAS, and Proxmox for virtualization. Off-site and cold backups protect
+            the data, and everything is documented in a versioned master plan.
+          </p>
+          <ul class="tags">
+            <li class="tag">OPNsense</li>
+            <li class="tag">Cisco 2960X</li>
+            <li class="tag">VLANs</li>
+            <li class="tag">TrueNAS</li>
+            <li class="tag">ZFS</li>
+            <li class="tag">Proxmox</li>
+            <li class="tag">Tailscale</li>
+          </ul>
+          <a class="card-link" href="irongate.html">Read the case study
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="feature-side" aria-label="IronGate at a glance">
+          <h4>At a glance</h4>
+          <ul class="spec">
+            <li><span>Firewall</span><span>OPNsense · Wyse 5070</span></li>
+            <li><span>Switching</span><span>Cisco Catalyst 2960X</span></li>
+            <li><span>Storage</span><span>TrueNAS · ZFS pools</span></li>
+            <li><span>Compute</span><span>Proxmox VE · LXC/VM</span></li>
+            <li><span>Remote</span><span>Tailscale · WoL</span></li>
+            <li><span>Power</span><span>CyberPower UPS</span></li>
+            <li><span>Docs</span><span>Master Plan Rev 3.2</span></li>
+          </ul>
+        </div>
+      </article>
 
-      <div class="skill-category">
-        <h4>Operating Systems</h4>
-        <ul>
-          <li>Linux (Debian, Ubuntu, Mint)</li>
-          <li>TrueNAS/FreeBSD</li>
-          <li>Windows 10/11/Server</li>
-          <li>Virtualization (Proxmox VE)</li>
-          <li>Command line/shell</li>
-        </ul>
-      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="card-head">
+            <h3>Remote-Ready Workstation</h3>
+            <span class="badge badge-ok">Done</span>
+          </div>
+          <p>Set up my Fedora workstation so I can power it on and work from anywhere.
+            I send Wake-on-LAN from the firewall over Tailscale, unlock the encrypted
+            disk remotely, and connect over remote desktop.</p>
+          <ul class="tags">
+            <li class="tag">Fedora</li>
+            <li class="tag">LUKS</li>
+            <li class="tag">Wake-on-LAN</li>
+          </ul>
+        </article>
 
-      <div class="skill-category">
-        <h4>Security & Monitoring</h4>
-        <ul>
-          <li>Malware identification & removal</li>
-          <li>Basic firewall configuration</li>
-          <li>Physical security best practices</li>
-          <li>Authentication & access control</li>
-          <li>Endpoint security & hardening</li>
-        </ul>
-      </div>
+        <article class="card reveal">
+          <div class="card-head">
+            <h3>BlackBird Linux</h3>
+            <span class="badge badge-warn">In progress</span>
+          </div>
+          <p>An opinionated Fedora-based OS for my lab endpoints, with separate
+            red-team, blue-team, and purple-team security editions.</p>
+          <ul class="tags">
+            <li class="tag">Fedora</li>
+            <li class="tag">Security tooling</li>
+          </ul>
+        </article>
 
-      <div class="skill-category">
-        <h4>Tools & Technologies</h4>
-        <ul>
-          <li>SSH, RDP, VNC</li>
-          <li>Git & GitHub</li>
-          <li>Bash scripting</li>
-          <li>Documentation & diagramming</li>
-          <li>Network troubleshooting</li>
-        </ul>
-      </div>
-
-      <div class="skill-category">
-        <h4>In Progress</h4>
-        <ul>
-          <li>Ansible automation</li>
-          <li>Python scripting</li>
-          <li>Advanced routing (OSPF, BGP)</li>
-          <li>Container orchestration</li>
-          <li>SIEM deployment</li>
-        </ul>
+        <article class="card reveal">
+          <div class="card-head">
+            <h3>PC Building Workshop</h3>
+            <span class="badge badge-info">Planning</span>
+          </div>
+          <p>A hands-on PC building class series I'm proposing to my local hackerspace.
+            Each class ends with a group build that's raffled off.</p>
+          <ul class="tags">
+            <li class="tag">Teaching</li>
+            <li class="tag">Community</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- CERTIFICATIONS -->
+  <!-- ================= CERTIFICATIONS ================= -->
   <section id="certifications">
-    <h2>Certifications & Learning Path</h2>
-
-    <div class="timeline">
-      <div class="timeline-item active">
-        <div class="timeline-date">June 2025</div>
-        <h3>CompTIA A+ <span class="badge badge-success">Certified</span></h3>
-        <p>
-          Core 1 (220-1101): Hardware, networking, mobile devices, troubleshooting<br>
-          Core 2 (220-1102): Operating systems, security, software troubleshooting
-        </p>
-        <a href="https://www.credly.com/badges/1be2a90d-982c-4244-9e49-1d41890a3b37/email" target="_blank" class="btn btn-secondary" style="margin-top: 0.75rem; padding: 0.5rem 1rem; font-size: 0.9rem;">Verify on Credly</a>
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Certifications</p>
+        <h2>Credentials &amp; learning path</h2>
+        <p>Verified credentials, and where I'm headed next.</p>
       </div>
 
-      <div class="timeline-item in-progress">
-        <div class="timeline-date">April 2026 (Scheduled)</div>
-        <h3>CompTIA Network+ <span class="badge badge-warning">In Progress</span></h3>
-        <p>
-          Network infrastructure, operations, security, troubleshooting<br>
-          <strong>Study Progress:</strong> 10% complete
-        </p>
-      </div>
+      <article class="card cert-earned reveal">
+        <div class="cert-seal" aria-hidden="true">A+</div>
+        <div>
+          <div class="card-head">
+            <h3>CompTIA A+</h3>
+          </div>
+          <p>Core 1 (220-1101) and Core 2 (220-1102): hardware, networking, operating
+            systems, security, and troubleshooting. <strong>Earned June 2025.</strong></p>
+          <a class="btn btn-ghost btn-sm" href="https://www.credly.com/badges/1be2a90d-982c-4244-9e49-1d41890a3b37" target="_blank" rel="noopener">
+            Verify on Credly
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </article>
 
-      <div class="timeline-item">
-        <div class="timeline-date">June 2026 (Planned)</div>
-        <h3>CompTIA Security+ <span class="badge badge-info">Planned</span></h3>
-        <p>
-          Security fundamentals, risk management, cryptography, incident response
-        </p>
+      <div class="grid-3 roadmap">
+        <article class="card reveal">
+          <div class="card-head"><h3>CompTIA Security+</h3><span class="badge badge-warn">Next</span></div>
+          <p>Security fundamentals, threats, and incident response.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-head"><h3>CompTIA Server+</h3><span class="badge badge-info">Planned</span></div>
+          <p>Server hardware, storage, and deployment. Pairs directly with my field work.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-head"><h3>Red Hat RHCSA</h3><span class="badge badge-info">Planned</span></div>
+          <p>Hands-on Linux system administration.</p>
+        </article>
       </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">September 2026 (Planned)</div>
-        <h3>CompTIA Linux+ <span class="badge badge-info">Planned</span></h3>
-        <p>
-          Linux administration, scripting, security, troubleshooting
-        </p>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">March 2027 (Planned)</div>
-        <h3>Cisco CCNA <span class="badge badge-info">Planned</span></h3>
-        <p>
-          Enterprise networking, routing/switching, network automation
-        </p>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top: 2rem;">
-      <h3>Career Trajectory</h3>
-      <p>
-        <strong>2025:</strong> Foundation (A+, homelab start, PC repair business)<br>
-        <strong>2026:</strong> Core skills (Network+, Security+, Linux+, advanced homelab)<br>
-        <strong>2027:</strong> Enterprise networking (CCNA, first datacenter role)<br>
-        <strong>2028+:</strong> Specialization (CCNP, RHCE, or cloud certifications)
-      </p>
-      <p>
-        <strong>Ultimate Goal:</strong> Datacenter infrastructure engineer capable of 
-        designing, deploying, and managing complete datacenter environments.
-      </p>
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- ================= SERVICES ================= -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Services</p>
+        <h2>How I can help</h2>
+        <p>Freelance work for individuals and small offices in the Pittsburgh area.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <h3>Repair &amp; Diagnostics</h3>
+          <ul class="service-list">
+            <li>Hardware fault diagnosis</li>
+            <li>Part replacement and upgrades</li>
+            <li>Slow, crashing, or no-boot systems</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div>
+          <h3>Custom PC Builds</h3>
+          <ul class="service-list">
+            <li>Parts planning to fit your budget</li>
+            <li>Assembly, cable management, testing</li>
+            <li>Gaming, workstation, or home server</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>OS Setup &amp; Migration</h3>
+          <ul class="service-list">
+            <li>Windows and Linux installs, dual-boot</li>
+            <li>Moving data to a new machine</li>
+            <li>Cleanup and malware removal</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg></div>
+          <h3>Home &amp; Small-Office Networks</h3>
+          <ul class="service-list">
+            <li>Router, firewall, and Wi-Fi setup</li>
+            <li>Separate networks for guests and devices</li>
+            <li>Secure remote access</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></div>
+          <h3>Storage &amp; Backups</h3>
+          <ul class="service-list">
+            <li>NAS setup for files and photos</li>
+            <li>Automated, encrypted backups</li>
+            <li>Off-site backup planning</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div>
+          <h3>Home Servers</h3>
+          <ul class="service-list">
+            <li>Media servers (Jellyfin)</li>
+            <li>Photo backup (Immich)</li>
+            <li>Proxmox virtualization</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
   <section id="contact">
-    <h2>Get in Touch</h2>
-    <div class="card">
-      <p>
-        I'm currently seeking IT support and infrastructure opportunities
-        in the Pittsburgh area (or remote). Open to freelance repair work as well.
-      </p>
-
-      <h3 style="margin-top: 1.5rem;">What I'm Looking For:</h3>
-      <ul>
-        <li>Help desk and IT support roles</li>
-        <li>Datacenter technician positions</li>
-        <li>Infrastructure support opportunities</li>
-        <li>A team where I can learn and contribute</li>
-      </ul>
-
-      <h3 style="margin-top: 1.5rem;">What I Bring:</h3>
-      <ul>
-        <li>CompTIA A+ certified, actively pursuing Network+</li>
-        <li>Freelance PC repair experience working directly with clients</li>
-        <li>Self-directed learner with 20-device home laboratory</li>
-        <li>Calm under pressure — 4 years of forestry operations</li>
-        <li>Strong troubleshooting, documentation, and communication skills</li>
-      </ul>
-
-      <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border);">
-        <h3>Contact Information:</h3>
-        <p style="font-size: 1.1rem;">
-          Email: <a href="mailto:rileyhinkson@gmail.com" class="accent">rileyhinkson@gmail.com</a><br>
-          GitHub: <a href="https://github.com/rileyhinkson" class="accent">github.com/rileyhinkson</a>
-        </p>
-        <p style="color: var(--muted); font-size: 0.95rem; margin-top: 1rem;">
-          Email is the best way to reach me. I typically respond within 24 hours.
-        </p>
+    <div class="container">
+      <div class="contact-panel reveal">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Let's talk</h2>
+          <p>
+            I'm open to conversations about server, data center, and Linux-focused roles,
+            and I take freelance repair and setup work in the Pittsburgh area.
+            Email is the best way to reach me.
+          </p>
+          <a class="btn btn-primary" href="mailto:rileyhinkson@gmail.com">rileyhinkson@gmail.com</a>
+        </div>
+        <ul class="contact-links">
+          <li>
+            <a href="mailto:rileyhinkson@gmail.com">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <span>Email<small>rileyhinkson@gmail.com</small></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/rileyhinkson" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>GitHub<small>github.com/rileyhinkson</small></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.credly.com/badges/1be2a90d-982c-4244-9e49-1d41890a3b37" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.4 7 22l5-3 5 3-1.2-8.6"/></svg>
+              <span>Credly<small>Verified certifications</small></span>
+            </a>
+          </li>
+          <li>
+            <span class="row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Location<small>Pittsburgh, PA · on-site or remote</small></span>
+            </span>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer>
-  <div class="footer-links">
-    <a href="mailto:rileyhinkson@gmail.com">Email</a>
-    <a href="https://github.com/rileyhinkson" target="_blank">GitHub</a>
-    <a href="https://www.credly.com/badges/1be2a90d-982c-4244-9e49-1d41890a3b37/email" target="_blank">Credly</a>
-    <a href="#top">Back to Top</a>
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> Riley Hinkson · Pittsburgh, PA</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="mailto:rileyhinkson@gmail.com">Email</a>
+      <a href="https://github.com/rileyhinkson" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.credly.com/badges/1be2a90d-982c-4244-9e49-1d41890a3b37" target="_blank" rel="noopener">Credly</a>
+      <a href="#top">Back to top</a>
+    </nav>
   </div>
-  <p>
-    © 2026 Riley Hinkson · IT Technician<br>
-    Built with static HTML on GitHub Pages
-  </p>
 </footer>
 
-<script>
-  // Scroll progress bar
-  window.addEventListener('scroll', () => {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrollPercent = (scrollTop / scrollHeight) * 100;
-    document.getElementById('scroll-progress').style.width = scrollPercent + '%';
-  });
-
-  // Smooth scroll for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-      }
-    });
-  });
-</script>
-
+<script src="js/main.js"></script>
 </body>
 </html>
